@@ -2,7 +2,7 @@ import PageHead from "../components/PageHead";
 import ProjectCard from "../components/projects/ProjectCard";
 import DemoReel from "../components/projects/DemoReel";
 import ColorKey from "../components/projects/ColorKey";
-import { projects, reelItems } from "../components/projects/projects";
+import { projectCategories, projects, reelItems } from "../components/projects/projects";
 import JsonLd from "../components/JsonLd";
 import Experience from "../components/home/Experience";
 import SkillWall from "../components/home/SkillWall";
@@ -47,14 +47,27 @@ const ProjectsPage = () => (
       <DemoReel items={reelItems} />
     </section>
 
-    <section>
-      <ColorKey />
-      <div className="grid-2 boxed">
-        {projects.map((project) => (
-          <ProjectCard key={project.slug} {...project} headingLevel={2} />
-        ))}
-      </div>
-    </section>
+    {projectCategories.map(({ id, title, blurb }, i) => {
+      const list = projects.filter((p) => p.category === id);
+      return (
+        <section key={id} aria-labelledby={`cat-${id}`}>
+          <div className="section-head">
+            <div>
+              <h2 id={`cat-${id}`}>
+                {title} <span className="count">{list.length}</span>
+              </h2>
+              <p>{blurb}</p>
+            </div>
+          </div>
+          {i === 0 && <ColorKey />}
+          <div className="grid-2 boxed">
+            {list.map((project) => (
+              <ProjectCard key={project.slug} {...project} headingLevel={3} />
+            ))}
+          </div>
+        </section>
+      );
+    })}
 
     <Experience />
     <SkillWall />

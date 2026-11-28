@@ -70,6 +70,14 @@ export type ProjectMedia = {
   note?: string;
 };
 
+export type ProjectCategory = "fullstack" | "backend";
+
+/** Projects page sections, in order */
+export const projectCategories: { id: ProjectCategory; title: string; blurb: string }[] = [
+  { id: "fullstack", title: "Full-stack projects", blurb: "Complete apps, from the database to the screen people use." },
+  { id: "backend", title: "Back-end projects", blurb: "APIs and systems built for scale, with no front end of their own." },
+];
+
 export type Project = {
   id: number;
   title: string;
@@ -77,6 +85,8 @@ export type Project = {
   slug: string;
   /** The kind of work the project is mostly about; sets its colour */
   area: SkillCategory;
+  /** Which section it sits in on the Projects page */
+  category: ProjectCategory;
   status: string;
   /** One plain-English sentence for non-technical readers */
   summary: string;
@@ -121,6 +131,7 @@ export const projects: Project[] = [
     id: 10,
     title: "Uniloom",
     slug: "uniloom",
+    category: "fullstack",
     area: "api",
     featured: true,
     summary:
@@ -251,6 +262,7 @@ export const projects: Project[] = [
     id: 8,
     title: "Multi-Booking Engine",
     slug: "multi-booking-engine",
+    category: "fullstack",
     area: "api",
     summary:
       "Books a hotel and a flight together as one trip, and safely undoes every step if any part fails.",
@@ -372,6 +384,7 @@ export const projects: Project[] = [
     id: 9,
     title: "Scalable News Feed",
     slug: "scalable-news-feed",
+    category: "backend",
     area: "db",
     summary:
       "The back end of a Twitter-style home feed, built so new posts reach followers quickly, even for accounts with huge followings.",
@@ -405,6 +418,7 @@ export const projects: Project[] = [
     id: 7,
     title: "UniShare",
     slug: "unishare",
+    category: "fullstack",
     area: "web",
     featured: true,
     summary:
@@ -590,6 +604,7 @@ export const projects: Project[] = [
     id: 1,
     title: "Slade Chat",
     slug: "slade-chat",
+    category: "fullstack",
     area: "api",
     summary:
       "A messaging app with friends, direct messages and group rooms, showing who is online in real time.",
@@ -720,6 +735,7 @@ export const projects: Project[] = [
     id: 2,
     title: "Medical Clinic POS System",
     slug: "medical-clinic-pos",
+    category: "fullstack",
     area: "api",
     featured: true,
     summary:
@@ -873,6 +889,7 @@ export const projects: Project[] = [
     id: 3,
     title: "Respectfully Rude",
     slug: "respectfully-rude",
+    category: "fullstack",
     area: "web",
     summary:
       "A playful AI app that writes backhanded compliments and draws cartoon \"roast\" images.",
@@ -904,6 +921,7 @@ export const projects: Project[] = [
     id: 4,
     title: "Zen Plan",
     slug: "zen-plan",
+    category: "fullstack",
     area: "web",
     summary:
       "A weekly wellness planner for yoga, meditation, exercise and meals, with progress tracking.",
@@ -935,6 +953,7 @@ export const projects: Project[] = [
     id: 5,
     title: "AI Hub",
     slug: "ai-hub",
+    category: "fullstack",
     area: "web",
     summary:
       "An online course platform where instructors publish AI classes and students sign up for them.",
@@ -965,6 +984,7 @@ export const projects: Project[] = [
     id: 6,
     title: "Expense Tracker",
     slug: "expense-tracker",
+    category: "backend",
     area: "api",
     summary:
       "The back end of an expense-tracking app, with secure accounts and receipt image uploads.",

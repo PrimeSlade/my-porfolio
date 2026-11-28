@@ -233,6 +233,14 @@ svg {
   font-size: 14px;
   color: var(--muted-foreground);
 }
+.section-head h2 .count {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+  vertical-align: middle;
+}
 
 /* ---------- button ---------- */
 .btn {
