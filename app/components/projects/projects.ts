@@ -141,7 +141,7 @@ export const projects: Project[] = [
         "Owner, manager and member roles, with rules set per project.",
       ],
     },
-    status: "Development",
+    status: "Production",
     demo: "https://loom.psstee.me",
     description:
       "A self-hosted work tracker for building software with a coding agent. Features, slices, tasks and subtasks carry priorities, assignees and blocked-by links, and each slice has a done-when checklist that the server enforces before work can move on. Projects run in a Standard mode with their own states or a Guided mode with a locked workflow for agent-driven work. Agents create and update work through an MCP server, while people keep the decisions: approving, accepting and finishing. It includes a drag-and-drop board with filters, owner, manager and member roles, labels, a review inbox with notifications, and single sign-on through uniAuth.",
