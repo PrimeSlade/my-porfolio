@@ -16,6 +16,7 @@
   --tab-active: var(--background);
   --tab-active-border: transparent;
   --live: #16a34a;
+  --highlight: #15803d; /* --live darkened so text passes contrast on white */
   /* one hue per area of work, used the same way everywhere (key: ColorKey) */
   --area-lang: #2563eb;
   --area-web: #db2777;
@@ -52,6 +53,7 @@
     --tab-active: var(--card);
     --tab-active-border: var(--border);
     --live: #4ade80;
+    --highlight: #4ade80;
     --area-lang: #60a5fa;
     --area-web: #f472b6;
     --area-api: #fb923c;
@@ -83,6 +85,7 @@
   --tab-active: var(--card);
   --tab-active-border: var(--border);
   --live: #4ade80;
+  --highlight: #4ade80;
   --area-lang: #60a5fa;
   --area-web: #f472b6;
   --area-api: #fb923c;
@@ -517,25 +520,7 @@ svg {
   padding-top: 8px;
 }
 
-/* "available" dot pings */
-.hero .badge .dot {
-  position: relative;
-}
-.hero .badge .dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: var(--live);
-  animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-@keyframes ping {
-  75%,
-  100% {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
+
 
 /* stats: dashboard-style cards in a strip under the hero */
 .stats {
@@ -1217,22 +1202,7 @@ svg {
 .contact .lead[data-hue] .btn-outline:hover {
   background: color-mix(in oklch, var(--on-hue) 14%, transparent);
 }
-/* hero: a blinking terminal cursor after the name */
-.hero h1::after {
-  content: "";
-  display: inline-block;
-  width: 0.42em;
-  height: 0.82em;
-  background: var(--live);
-  margin-left: 0.14em;
-  vertical-align: -0.04em;
-  animation: blink 1.1s steps(1) infinite;
-}
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
+
 
 /* ---------- background effects ---------- */
 /* cursor spotlight: a dot grid that only shows in a soft circle around the mouse;
@@ -1261,6 +1231,11 @@ body::after {
   -webkit-mask-image: radial-gradient(circle at var(--rx, -999px) var(--ry, -999px), transparent calc(var(--rr, 0px) - 36px), #000 var(--rr, 0px), transparent calc(var(--rr, 0px) + 36px));
   mask-image: radial-gradient(circle at var(--rx, -999px) var(--ry, -999px), transparent calc(var(--rr, 0px) - 36px), #000 var(--rr, 0px), transparent calc(var(--rr, 0px) + 36px));
   opacity: var(--ro, 0);
+}
+/* the home page stays calm: no dot grid or click ripple there */
+:root[data-calm] body::before,
+:root[data-calm] body::after {
+  display: none;
 }
 /* matrix rain in the empty side gutters outside the frame */
 .rain {
@@ -1523,4 +1498,68 @@ body::after {
   text-decoration: underline;
   text-underline-offset: 3px;
   white-space: nowrap;
+}
+
+/* ---------- demo reel: one player, a tab per project walkthrough ---------- */
+.reel .reel-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.reel-caption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--foreground);
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.reel-caption a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.reel-caption svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ---------- "the problem it solves": one point, for owners and for engineers ---------- */
+.problem > .card:hover {
+  background: var(--card);
+}
+.problem-label {
+  font: 500 12px/1 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.problem-text {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--foreground);
+}
+
+/* ---------- the key selling point, wherever it appears ---------- */
+.highlight {
+  color: var(--highlight);
+  font-weight: 600;
+}
+.impact.highlight::before {
+  color: var(--highlight);
+}
+.problem-changes {
+  grid-column: 1 / -1;
+}
+.problem-changes .checks {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 32px;
+  font-size: 15px;
+}
+@media (max-width: 760px) {
+  .problem-changes .checks {
+    grid-template-columns: 1fr;
+  }
 }

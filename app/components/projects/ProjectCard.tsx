@@ -12,8 +12,9 @@ type Props = Project & {
   simple?: boolean;
 };
 
-const ProjectCard = ({ title, slug, area, status, summary, impact, outcome, tech, date, repositories, demo, headingLevel = 3, simple = false }: Props) => {
+const ProjectCard = ({ title, slug, area, status, summary, impact, outcome, highlightOutcome, tech, date, repositories, demo, headingLevel = 3, simple = false }: Props) => {
   const Heading = `h${headingLevel}` as const;
+  const impactClass = highlightOutcome ? "impact highlight" : "impact";
 
   if (simple) {
     return (
@@ -26,7 +27,7 @@ const ProjectCard = ({ title, slug, area, status, summary, impact, outcome, tech
           <p className="card-desc">{summary}</p>
         </div>
         <div className="proj-body">
-          <span className="impact">{outcome ?? impact}</span>
+          <span className={impactClass}>{outcome ?? impact}</span>
           {status === "Production" && (
             <div className="tags">
               <span className="badge">
@@ -63,7 +64,7 @@ const ProjectCard = ({ title, slug, area, status, summary, impact, outcome, tech
         <p className="card-desc">{summary}</p>
       </div>
       <div className="proj-body">
-        <span className="impact">{impact}</span>
+        <span className={impactClass}>{impact}</span>
         <div className="tags">
           {status === "Production" && (
             <span className="badge">

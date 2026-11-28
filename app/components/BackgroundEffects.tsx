@@ -21,8 +21,15 @@ const BackgroundEffects = () => {
   const calm = usePathname() === "/";
 
   useEffect(() => {
-    if (calm) return;
     const root = document.documentElement;
+    // the home page hides the dot grid outright (see :root[data-calm] in globals.css),
+    // so nothing left over from another page can linger on it
+    if (calm) {
+      root.dataset.calm = "";
+      return () => {
+        delete root.dataset.calm;
+      };
+    }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cleanups: (() => void)[] = [];
 
@@ -186,6 +193,7 @@ const BackgroundEffects = () => {
     return () => {
       cleanups.forEach((f) => f());
       root.classList.remove("spot-on");
+      root.style.setProperty("--ro", "0"); // don't leave a half-finished click ripple on screen
     };
   }, [calm]);
 

@@ -32,6 +32,7 @@ import {
   SiMongodb,
   SiVitest,
   SiJsonwebtokens,
+  SiBun,
 } from "react-icons/si";
 import { Rocket, Shield, Workflow } from "lucide-react";
 import type { SkillCategory } from "../home/skills";
@@ -83,6 +84,16 @@ export type Project = {
   impact: string;
   /** What it does for the people using it, in business terms; replaces `impact` on the home page */
   outcome?: string;
+  /** The main problem the project solves, said twice: for a business reader and for an engineer */
+  problem?: {
+    lead: string;
+    business: string;
+    technical: string;
+    /** 3-4 concrete business results, shown as "What it changed" */
+    changes?: string[];
+  };
+  /** Show the outcome/impact line as the project's key selling point (green, bold) */
+  highlightOutcome?: boolean;
   /** Shown in "Selected projects" on the home page */
   featured?: boolean;
   description: string;
@@ -97,13 +108,149 @@ export type Project = {
   media?: ProjectMedia;
 };
 
+/** Short tab labels for the demo reel */
+const reelLabel: Record<string, string> = {
+  "medical-clinic-pos": "Clinic POS",
+  "multi-booking-engine": "Booking engine",
+};
+/** Reel order: the three real-world projects first */
+const reelOrder = ["medical-clinic-pos", "unishare", "uniloom"];
+
 export const projects: Project[] = [
+  {
+    id: 10,
+    title: "Uniloom",
+    slug: "uniloom",
+    area: "api",
+    featured: true,
+    summary:
+      "A work tracker built around how our team works: plan in small pieces, record every decision, and let a coding agent help without taking over the approvals.",
+    impact: "Agents work through MCP; approvals stay with people",
+    outcome: "Every plan, decision and approval is written down where the work happens, not lost in chat",
+    highlightOutcome: true,
+    problem: {
+      lead: "Every plan, decision and approval is written down where the work happens, not lost in chat.",
+      business:
+        "A self-hosted tracker built around how our team works, so anyone can see what was decided, by whom, and why.",
+      technical:
+        "Work is split into small slices with done-when checklists. A coding agent can do the work through an MCP server, while approving, accepting and finishing stay with people, and every change is logged.",
+      changes: [
+        "Work isn't marked done until its checklist is met, and the server enforces it.",
+        "AI agents can do the work, but only people approve, accept and finish it.",
+        "Every review, return and resubmission is kept with its history.",
+        "Owner, manager and member roles, with rules set per project.",
+      ],
+    },
+    status: "Development",
+    description:
+      "A self-hosted work tracker for building software with a coding agent. Features, slices, tasks and subtasks carry priorities, assignees and blocked-by links, and each slice has a done-when checklist that the server enforces before work can move on. Projects run in a Standard mode with their own states or a Guided mode with a locked workflow for agent-driven work. Agents create and update work through an MCP server, while people keep the decisions: approving, accepting and finishing. It includes a drag-and-drop board with filters, owner, manager and member roles, labels, a review inbox with notifications, and single sign-on through uniAuth.",
+    tech: [
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Bun", icon: SiBun },
+      { name: "Hono", icon: SiHono },
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "PostgreSQL", icon: SiPostgresql },
+      { name: "Prisma", icon: SiPrisma },
+      { name: "Better Auth", icon: Shield },
+      { name: "TanStack", icon: SiReactquery },
+      { name: "Shadcn", icon: SiShadcnui },
+      { name: "Tailwind CSS", icon: SiTailwindcss },
+      { name: "Zod", icon: SiZod },
+      { name: "Vitest", icon: SiVitest },
+      { name: "Docker", icon: SiDocker },
+    ],
+    date: "Oct 2026",
+    media: {
+      video: {
+        mp4: "/projects/uniloom/workflow.mp4",
+        webm: "/projects/uniloom/workflow.webm",
+        poster: "/projects/uniloom/workflow-poster.jpg",
+        caption:
+          "Trying to send a slice for review with two checklist entries open: the server refuses and says which ones. Once both are ticked, it moves to In Review.",
+      },
+      features: [
+        {
+          title: "Board",
+          points: [
+            "Features split into slices, each with a priority, assignee and blocked-by links",
+            "Drag items between states, search, and filter by label, assignee or feature",
+            "Guided mode locks the workflow; Standard mode lets a team set its own states",
+          ],
+          shot: {
+            src: "/projects/uniloom/board.webp",
+            alt: "Clinic POS v2 board with slices in Triage, Backlog, Aligning, Ready and In Progress",
+            caption: "A project board: every slice of a feature, from triage to in progress.",
+          },
+        },
+        {
+          title: "Done means done",
+          points: [
+            "Every slice has a 3–6 item done-when checklist",
+            "The server refuses to move work on until the checklist is met, and says which entries are missing",
+            "The same rule applies to people and to AI agents",
+          ],
+          shot: {
+            src: "/projects/uniloom/item.webp",
+            alt: "Slice page with its checklist, linked spec and ADR, and activity",
+            caption: "A slice with its checklist, linked spec and decision record.",
+          },
+        },
+        {
+          title: "Review & approve",
+          points: [
+            "An inbox of work waiting for review, filtered by project",
+            "Only managers and owners approve, accept and finish work, never an agent",
+            "Every review, return and resubmission is kept with its history",
+          ],
+          video: {
+            mp4: "/projects/uniloom/clip-review.mp4",
+            webm: "/projects/uniloom/clip-review.webm",
+            poster: "/projects/uniloom/clip-review-poster.jpg",
+            caption: "A manager opens a slice from the review inbox, checks its checklist and moves it to Done.",
+          },
+        },
+        {
+          title: "Decisions on record",
+          points: [
+            "Specs, ADRs, references and tech debt live next to the work they belong to",
+            "Architecture decisions can be accepted, rejected or superseded",
+            "Every change to an item is logged in its activity",
+          ],
+          shot: {
+            src: "/projects/uniloom/knowledge.webp",
+            alt: "Knowledge page listing an accepted architecture decision record",
+            caption: "The project's knowledge base, with an accepted decision record.",
+          },
+        },
+        {
+          title: "Agents & team",
+          points: [
+            "Connect a coding agent through an MCP server with your own access token",
+            "Each agent acts as its person: \"Mya's agent created CP-12\"",
+            "Owner, manager and member roles; invite links with expiry and approval",
+            "Single sign-on with the other unicorp apps",
+          ],
+          shot: {
+            src: "/projects/uniloom/agent.webp",
+            alt: "Connect an agent page with access token setup",
+            caption: "Connecting a coding agent with a personal access token.",
+          },
+        },
+      ],
+      note: "Recorded on a demo project in the team's dev environment.",
+    },
+    repositories: [
+      {
+        label: "Full Stack",
+        url: "https://github.com/unishare-oss/uniloom",
+      },
+    ],
+  },
   {
     id: 8,
     title: "Multi-Booking Engine",
     slug: "multi-booking-engine",
     area: "api",
-    featured: true,
     summary:
       "Books a hotel and a flight together as one trip, and safely undoes every step if any part fails.",
     impact: "Automatic retries and rollback when a step fails",
@@ -225,7 +372,6 @@ export const projects: Project[] = [
     title: "Scalable News Feed",
     slug: "scalable-news-feed",
     area: "db",
-    featured: true,
     summary:
       "The back end of a Twitter-style home feed, built so new posts reach followers quickly, even for accounts with huge followings.",
     impact: "Push and pull hybrid for accounts with 10k+ followers",
@@ -262,8 +408,22 @@ export const projects: Project[] = [
     featured: true,
     summary:
       "An open-source platform where university students share notes, past exam papers and study resources.",
-    impact: "Cut build times by 40% with a monorepo setup",
-    outcome: "Open source and live for students",
+    impact: "Made once, reused every semester: notes filed by course and module",
+    outcome: "Students stop redoing the same work every semester",
+    highlightOutcome: true,
+    problem: {
+      lead: "Students stop redoing the same work every semester.",
+      business:
+        "Notes, past papers and answers made once are kept for everyone who takes the course next, sorted by course and module.",
+      technical:
+        "Files are filed automatically by course and module, each university only sees its own content, and moderators review what gets published.",
+      changes: [
+        "Sharing a note takes one step: it is filed by course and module from its file name.",
+        "A question about a note is answered once, in a thread everyone can see.",
+        "Each university sees only its own content, and moderators check what gets published.",
+        "Students can share straight from an AI assistant like Claude.",
+      ],
+    },
     status: "Production",
     description:
       "An open-source university platform for students to share notes, past question papers, and academic resources. Designed to facilitate collaborative learning and resource accessibility within academic communities.",
@@ -562,12 +722,26 @@ export const projects: Project[] = [
     area: "api",
     featured: true,
     summary:
-      "Runs a clinic and pharmacy: patients, treatments, medicine stock, invoices, expenses and reports.",
-    impact: "Live and used by a real clinic",
-    outcome: "In daily use since Jul 2025 · stock, invoices and reports in one place",
+      "Runs a clinic and its pharmacies on one system: patients, treatments, medicine stock, invoices and reports for every branch.",
+    impact: "One system for any number of branches, thanks to ABAC",
+    outcome: "Open another pharmacy without building another system: one app runs every branch",
+    highlightOutcome: true,
+    problem: {
+      lead: "Opening another pharmacy doesn't mean building another system.",
+      business:
+        "Every branch runs on the same app, and each person only sees and changes what their branch and role allow. In daily use since Jul 2025.",
+      technical:
+        "Attribute-based access control (ABAC) scopes every record and action by branch and role, so one deployment serves any number of branches with no code changes.",
+      changes: [
+        "Stock always matches what was sold: no manual recounting, and no selling stock you don't have.",
+        "A whole pharmacy's catalogue loads in one Excel upload, and nothing is half-saved if a row is wrong.",
+        "Every price or stock change shows who made it and what it was before.",
+        "Billing, stock and expenses live in one place, with box, strip and tablet counts kept automatically.",
+      ],
+    },
     status: "Production",
     description:
-      "A full-stack healthcare Point-of-Sale and management system designed for medical clinics and pharmacies. The platform improves operational efficiency through attribute-based access control (ABAC), multi-unit inventory tracking, patient record management, treatment documentation, dynamic invoicing, expense tracking, and financial reporting.",
+      "A full-stack point-of-sale and management system for medical clinics and pharmacies, built so one system serves every branch. Attribute-based access control (ABAC) scopes each record and action by branch and role, so opening a new pharmacy means adding a branch, not building a new system. It also covers patient records, treatment notes, multi-unit medicine inventory, invoicing with automatic stock updates, expenses and financial reports.",
     tech: [
       { name: "React", icon: SiReact },
       { name: "Express", icon: SiExpress },
@@ -663,8 +837,8 @@ export const projects: Project[] = [
         {
           title: "Staff & branches",
           points: [
-            "Run several branches from one system",
-            "Staff only see their own branch's records",
+            "Open a new branch without a new system: every pharmacy runs on the same app",
+            "Each person only sees their own branch's records (attribute-based access control)",
             "Roles with exact permissions for each area",
             "Pricing set per staff member",
           ],
@@ -814,3 +988,12 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+/** Projects with a walkthrough, for the demo reel: the real client project first, then list order. */
+export const reelItems = projects
+  .filter((p) => p.media?.video)
+  .sort((a, b) => {
+    const rank = (slug: string) => (reelOrder.includes(slug) ? reelOrder.indexOf(slug) : reelOrder.length);
+    return rank(a.slug) - rank(b.slug);
+  })
+  .map((p) => ({ slug: p.slug, title: reelLabel[p.slug] ?? p.title, video: p.media!.video! }));

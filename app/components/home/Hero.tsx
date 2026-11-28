@@ -13,9 +13,12 @@ const Hero = () => (
       <h1>{site.name}</h1>
       <p className="role">{site.role}</p>
       <p className="lede">
-        I build software that businesses run on. My point-of-sale system has run a medical clinic and
-        pharmacy every day since 2025. I focus on the back end: the part that keeps your data safe, fast and
-        reliable.
+        I build software that businesses run on. My point-of-sale system runs a medical clinic and pharmacy
+        every day, and{" "}
+        <strong className="highlight">
+          when the owner opens another branch, it runs on the same system with nothing new to build.
+        </strong>{" "}
+        I focus on the back end: the part that keeps your data safe, fast and reliable.
       </p>
       <div className="meta">
         <span>

@@ -54,6 +54,7 @@ export const techArea: Record<string, SkillCategory> = {
   NestJS: "api",
   Express: "api",
   Hono: "api",
+  Bun: "lang",
   "Node.js": "api",
   RabbitMQ: "api",
   BullMQ: "api",

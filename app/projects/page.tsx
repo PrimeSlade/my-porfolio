@@ -1,7 +1,8 @@
 import PageHead from "../components/PageHead";
 import ProjectCard from "../components/projects/ProjectCard";
+import DemoReel from "../components/projects/DemoReel";
 import ColorKey from "../components/projects/ColorKey";
-import { projects } from "../components/projects/projects";
+import { projects, reelItems } from "../components/projects/projects";
 import JsonLd from "../components/JsonLd";
 import Experience from "../components/home/Experience";
 import SkillWall from "../components/home/SkillWall";
@@ -34,6 +35,18 @@ const ProjectsPage = () => (
       title="Projects"
       lede={`${projects.length} builds from 2025–2026. Each card says what it does first and lists the tech second. Open one for the full write-up.`}
     />
+    <section>
+      <div className="section-head">
+        <div>
+          <h2>See them in action</h2>
+          <p>
+            Real walkthroughs, recorded on the apps themselves. Pick a project.
+          </p>
+        </div>
+      </div>
+      <DemoReel items={reelItems} />
+    </section>
+
     <section>
       <ColorKey />
       <div className="grid-2 boxed">

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ExternalLink } from "lucide-react";
+import { Check, ExternalLink } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import PageHead from "../../components/PageHead";
 import JsonLd from "../../components/JsonLd";
@@ -90,6 +90,47 @@ const ProjectPage = async ({ params }: Props) => {
         </div>
       </PageHead>
 
+      {p.problem && (
+        <section>
+          <div className="section-head">
+            <div>
+              <h2>The problem it solves</h2>
+            </div>
+          </div>
+          <div className="grid-2 boxed problem">
+            <div className="card">
+              <div className="card-header">
+                <span className="problem-label">For the business</span>
+                <p className="problem-text">
+                  <strong className="highlight">{p.problem.lead}</strong> {p.problem.business}
+                </p>
+              </div>
+            </div>
+            <div className="card">
+              <div className="card-header">
+                <span className="problem-label">How it works</span>
+                <p className="problem-text">{p.problem.technical}</p>
+              </div>
+            </div>
+            {p.problem.changes && (
+              <div className="card problem-changes">
+                <div className="card-header">
+                  <span className="problem-label">What it changed</span>
+                </div>
+                <ul className="checks">
+                  {p.problem.changes.map((c) => (
+                    <li key={c}>
+                      <Check aria-hidden="true" />
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
       {p.media?.video && (
         <section>
           <div className="section-head">
@@ -114,7 +155,7 @@ const ProjectPage = async ({ params }: Props) => {
             <div className="prose">
               <p>{p.description.trim()}</p>
             </div>
-            <span className="impact">{p.impact}</span>
+            <span className={p.highlightOutcome ? "impact highlight" : "impact"}>{p.impact}</span>
           </div>
           <div className="card facts">
             <div className="row">
