@@ -3,6 +3,9 @@ import ProjectCard from "../components/projects/ProjectCard";
 import ColorKey from "../components/projects/ColorKey";
 import { projects } from "../components/projects/projects";
 import JsonLd from "../components/JsonLd";
+import Experience from "../components/home/Experience";
+import SkillWall from "../components/home/SkillWall";
+import GitHubActivity from "../components/home/GitHubActivity";
 import { pageMetadata, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -39,6 +42,10 @@ const ProjectsPage = () => (
         ))}
       </div>
     </section>
+
+    <Experience />
+    <SkillWall />
+    <GitHubActivity />
   </>
 );
 

@@ -6,8 +6,50 @@ import { statusLabel, techArea } from "./brands";
 
 const MAX_TAGS = 4;
 
-const ProjectCard = ({ title, slug, area, status, summary, impact, tech, date, repositories, demo, headingLevel = 3 }: Project & { headingLevel?: 2 | 3 }) => {
+type Props = Project & {
+  headingLevel?: 2 | 3;
+  /** Home page version for non-technical readers: no colour, tech tags or source link */
+  simple?: boolean;
+};
+
+const ProjectCard = ({ title, slug, area, status, summary, impact, outcome, tech, date, repositories, demo, headingLevel = 3, simple = false }: Props) => {
   const Heading = `h${headingLevel}` as const;
+
+  if (simple) {
+    return (
+      <article className="card proj">
+        <div className="card-header">
+          <Heading className="card-title">
+            <Link href={`/projects/${slug}`}>{title}</Link>
+          </Heading>
+          <span className="when">{date}</span>
+          <p className="card-desc">{summary}</p>
+        </div>
+        <div className="proj-body">
+          <span className="impact">{outcome ?? impact}</span>
+          {status === "Production" && (
+            <div className="tags">
+              <span className="badge">
+                <span className="dot" />
+                Live
+              </span>
+            </div>
+          )}
+        </div>
+        <div className="card-footer">
+          {demo && (
+            <a className="btn btn-default btn-sm" href={demo} target="_blank" rel="noopener noreferrer">
+              Try it
+            </a>
+          )}
+          <Link className="btn btn-ghost btn-sm" href={`/projects/${slug}`} aria-label={`Details about ${title}`}>
+            Details →
+          </Link>
+        </div>
+      </article>
+    );
+  }
+
   const shown = tech.slice(0, MAX_TAGS);
   const hidden = tech.length - shown.length;
 

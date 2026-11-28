@@ -1,11 +1,8 @@
 import Link from "next/link";
 import Hero from "./components/home/Hero";
 import WhatIDo from "./components/home/WhatIDo";
-import Experience from "./components/home/Experience";
-import SkillWall from "./components/home/SkillWall";
-import GitHubActivity from "./components/home/GitHubActivity";
+import HowIWork from "./components/home/HowIWork";
 import ProjectCard from "./components/projects/ProjectCard";
-import ColorKey from "./components/projects/ColorKey";
 import PostList from "./components/blog/PostList";
 import ContactPanel from "./components/ContactPanel";
 import JsonLd from "./components/JsonLd";
@@ -15,7 +12,10 @@ import { pageMetadata, site } from "@/lib/site";
 
 export const metadata = pageMetadata({ description: site.description, path: "/" });
 
-const featured = projects.filter((p) => p.featured);
+// the real client project leads; the rest follow in list order
+const featured = projects
+  .filter((p) => p.featured)
+  .sort((a, b) => Number(b.slug === "medical-clinic-pos") - Number(a.slug === "medical-clinic-pos"));
 
 const HomePage = async () => {
   // drafts never count here, so the section stays hidden until a real post is published
@@ -64,23 +64,20 @@ const HomePage = async () => {
         <div className="section-head">
           <div>
             <h2>Selected projects</h2>
-            <p>What each one does first, the tech second.</p>
+            <p>A real client system first, then what I&apos;ve built to go deeper.</p>
           </div>
           <Link className="btn btn-outline btn-sm" href="/projects">
             View all {projects.length}
           </Link>
         </div>
-        <ColorKey />
         <div className="grid-2 boxed">
           {featured.map((project) => (
-            <ProjectCard key={project.slug} {...project} />
+            <ProjectCard key={project.slug} {...project} simple />
           ))}
         </div>
       </section>
 
-      <Experience />
-      <SkillWall />
-      <GitHubActivity />
+      <HowIWork />
 
       {posts.length > 0 && (
         <section>
