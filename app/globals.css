@@ -1416,3 +1416,111 @@ body::after {
     animation: none !important;
   }
 }
+
+/* ---------- project media: walkthrough video and screenshot gallery ---------- */
+.media-frame {
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.media-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 900;
+  background: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.media-frame figcaption {
+  padding: 14px 16px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+}
+.shots > .card {
+  gap: 12px;
+  padding-block: 0 16px;
+}
+.shots > .card > a {
+  display: block;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+}
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.shots > .card > a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.media-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted-foreground);
+}
+
+/* ---------- feature tabs: a list of what one area does, beside a screen of it ---------- */
+.tabs-list [role="tab"][aria-selected="true"] {
+  background: var(--tab-active);
+  border-color: var(--tab-active-border);
+  color: var(--foreground);
+  box-shadow: var(--shadow-xs);
+}
+.feature-panel {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+.feature-panel > .card:hover {
+  background: var(--card);
+}
+.checks {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  font-size: 14px;
+}
+.checks li {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+.checks svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  color: var(--foreground); /* green is kept for "live" only */
+}
+.feature-panel .shot {
+  gap: 12px;
+  padding-block: 0 16px;
+}
+.feature-panel .shot > a {
+  display: block;
+  padding: 0;
+  border-bottom: 1px solid var(--border);
+}
+.feature-panel .shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 760px) {
+  .feature-panel {
+    grid-template-columns: 1fr;
+  }
+}
+.feature-panel .shot video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 900;
+  padding: 0;
+  background: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.still-link {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
