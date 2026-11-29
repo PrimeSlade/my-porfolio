@@ -1,5 +1,5 @@
 import { Download } from "lucide-react";
-import { SiGithub, SiLeetcode, SiLinkedin } from "react-icons/si";
+import { SiLinkedin } from "react-icons/si";
 import CopyButton from "./CopyButton";
 import { site } from "@/lib/site";
 
@@ -8,21 +8,19 @@ const ContactPanel = () => {
     <div className="contact boxed">
       <div className="card lead" data-hue="live">
         <div className="card-header">
-          <h2>Let&apos;s work together</h2>
-          <p>I&apos;m open to back-end or full-stack roles and freelance projects. I usually reply within a day.</p>
+          <h2>Have a project or a role in mind?</h2>
+          <p>
+            Tell me what you need, whether it&apos;s software for your business or an engineer for your team. I
+            usually reply within a day.
+          </p>
         </div>
         <div className="card-footer">
-          <a className="btn btn-outline btn-sm" href={site.github} target="_blank" rel="noopener noreferrer">
-            <SiGithub aria-hidden="true" />
-            GitHub
+          <a className="btn btn-default btn-sm" href={`mailto:${site.email}?subject=Project%20enquiry`}>
+            Email me about a project
           </a>
           <a className="btn btn-outline btn-sm" href={site.linkedin} target="_blank" rel="noopener noreferrer">
             <SiLinkedin aria-hidden="true" />
             LinkedIn
-          </a>
-          <a className="btn btn-outline btn-sm" href={site.leetcode} target="_blank" rel="noopener noreferrer">
-            <SiLeetcode aria-hidden="true" />
-            LeetCode
           </a>
         </div>
       </div>

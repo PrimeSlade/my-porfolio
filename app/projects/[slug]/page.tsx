@@ -1,9 +1,12 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ExternalLink } from "lucide-react";
+import { Check, ExternalLink } from "lucide-react";
 import { SiGithub } from "react-icons/si";
 import PageHead from "../../components/PageHead";
 import JsonLd from "../../components/JsonLd";
+import DemoVideo from "../../components/projects/DemoVideo";
+import FeatureTabs from "../../components/projects/FeatureTabs";
 import { projects } from "../../components/projects/projects";
 import { brandMap, statusLabel, techArea } from "../../components/projects/brands";
 import { clampDescription, pageMetadata, parseMonth, site } from "@/lib/site";
@@ -87,6 +90,62 @@ const ProjectPage = async ({ params }: Props) => {
         </div>
       </PageHead>
 
+      {p.problem && (
+        <section>
+          <div className="section-head">
+            <div>
+              <h2>The problem it solves</h2>
+            </div>
+          </div>
+          <div className="grid-2 boxed problem">
+            <div className="card">
+              <div className="card-header">
+                <span className="problem-label">For the business</span>
+                <p className="problem-text">
+                  <strong className="highlight">{p.problem.lead}</strong> {p.problem.business}
+                </p>
+              </div>
+            </div>
+            <div className="card">
+              <div className="card-header">
+                <span className="problem-label">How it works</span>
+                <p className="problem-text">{p.problem.technical}</p>
+              </div>
+            </div>
+            {p.problem.changes && (
+              <div className="card problem-changes">
+                <div className="card-header">
+                  <span className="problem-label">What it changed</span>
+                </div>
+                <ul className="checks">
+                  {p.problem.changes.map((c) => (
+                    <li key={c}>
+                      <Check aria-hidden="true" />
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {p.media?.video && (
+        <section>
+          <div className="section-head">
+            <div>
+              <h2>See it in action</h2>
+              <p>One real workflow, start to finish.</p>
+            </div>
+          </div>
+          <figure className="media-frame">
+            <DemoVideo {...p.media.video} label={`${p.title} walkthrough`} />
+            <figcaption>{p.media.video.caption}</figcaption>
+          </figure>
+        </section>
+      )}
+
       <section>
         <div className="detail boxed">
           <div className="card">
@@ -96,7 +155,7 @@ const ProjectPage = async ({ params }: Props) => {
             <div className="prose">
               <p>{p.description.trim()}</p>
             </div>
-            <span className="impact">{p.impact}</span>
+            <span className={p.highlightOutcome ? "impact highlight" : "impact"}>{p.impact}</span>
           </div>
           <div className="card facts">
             <div className="row">
@@ -124,6 +183,44 @@ const ProjectPage = async ({ params }: Props) => {
           </div>
         </div>
       </section>
+
+      {p.media?.features && (
+        <section>
+          <div className="section-head">
+            <div>
+              <h2>Features</h2>
+              <p>
+                {p.media.features.reduce((n, g) => n + g.points.length, 0)} features across {p.media.features.length} areas.
+                Pick one to see it in use.
+              </p>
+            </div>
+          </div>
+          <FeatureTabs groups={p.media.features} />
+          {p.media.note && <p className="media-note">{p.media.note}</p>}
+        </section>
+      )}
+
+      {!p.media?.features && p.media?.screenshots && (
+        <section>
+          <div className="section-head">
+            <div>
+              <h2>Screens</h2>
+              <p>Click any screen to see it full size.</p>
+            </div>
+          </div>
+          <div className="shots grid-2 boxed">
+            {p.media.screenshots.map((s) => (
+              <figure className="card" key={s.src}>
+                <a href={s.src} target="_blank" rel="noopener noreferrer">
+                  <Image src={s.src} alt={s.alt} width={2880} height={1800} sizes="(max-width: 760px) 100vw, 560px" />
+                </a>
+                <figcaption className="card-desc">{s.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+          {p.media.note && <p className="media-note">{p.media.note}</p>}
+        </section>
+      )}
 
       <section>
         <div className="section-head">

@@ -24,9 +24,20 @@ export async function GET() {
     "",
     "## Projects",
     "",
-    ...projects.map((p) => `- [${p.title}](${site.url}/projects/${p.slug}): ${p.summary} (${p.date}, ${p.status})`),
+    ...projects.map(
+      (p) =>
+        `- [${p.title}](${site.url}/projects/${p.slug}): ${p.summary} (${p.date}, ${p.status})`,
+    ),
     ...(posts.length
-      ? ["", "## Blog posts", "", ...posts.map((p) => `- [${p.title}](${site.url}/blog/${p.slug}): ${p.description}`)]
+      ? [
+          "",
+          "## Blog posts",
+          "",
+          ...posts.map(
+            (p) =>
+              `- [${p.title}](${site.url}/blog/${p.slug}): ${p.description}`,
+          ),
+        ]
       : []),
     "",
     "## Elsewhere",
@@ -37,5 +48,7 @@ export async function GET() {
     "",
   ];
 
-  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  return new Response(lines.join("\n"), {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
 }

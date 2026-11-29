@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { Download, GraduationCap, MapPin } from "lucide-react";
+import { ArrowRight, Download, GraduationCap, MapPin } from "lucide-react";
 import { SiGithub, SiLinkedin } from "react-icons/si";
-import StatCount from "./StatCount";
 import { site } from "@/lib/site";
 
 const Hero = () => (
@@ -9,14 +8,17 @@ const Hero = () => (
     <div className="hero">
       <span className="badge">
         <span className="dot" />
-        Available for work
+        Available for projects and full-time roles
       </span>
       <h1>{site.name}</h1>
       <p className="role">{site.role}</p>
       <p className="lede">
-        I build web applications that businesses run on, from a point-of-sale system used daily by a
-        medical clinic to a real-time chat app. My strength is the back end: the part that keeps data
-        safe, fast and reliable.
+        I build software that businesses run on. My point-of-sale system runs a medical clinic and pharmacy
+        every day, and{" "}
+        <strong className="highlight">
+          when the owner opens another branch, it runs on the same system with nothing new to build.
+        </strong>{" "}
+        I focus on the back end: the part that keeps your data safe, fast and reliable.
       </p>
       <div className="meta">
         <span>
@@ -29,10 +31,14 @@ const Hero = () => (
         </span>
       </div>
       <div className="actions">
-        <Link className="btn btn-default" href="/projects">
+        <Link className="btn btn-default" href="/contact">
+          Start a project
+          <ArrowRight aria-hidden="true" />
+        </Link>
+        <Link className="btn btn-outline" href="/projects">
           See my work
         </Link>
-        <a className="btn btn-outline" href="/resume.pdf" download>
+        <a className="btn btn-ghost" href="/resume.pdf" download>
           <Download aria-hidden="true" />
           Résumé
         </a>
@@ -47,22 +53,16 @@ const Hero = () => (
 
     <div className="stats boxed">
       <div className="card">
+        <p className="card-desc">Client system in daily use</p>
+        <p className="num">Since 2025</p>
+      </div>
+      <div className="card">
         <p className="card-desc">Projects shipped</p>
-        <p className="num">
-          <StatCount value={9} />+
-        </p>
+        <p className="num">9+</p>
       </div>
       <div className="card">
-        <p className="card-desc">Students mentored</p>
-        <p className="num">
-          <StatCount value={40} />+
-        </p>
-      </div>
-      <div className="card">
-        <p className="card-desc">Message delivery in Slade Chat</p>
-        <p className="num">
-          <StatCount value={99.9} decimals={1} />%
-        </p>
+        <p className="card-desc">Typical reply time</p>
+        <p className="num">&lt; 1 day</p>
       </div>
     </div>
   </>

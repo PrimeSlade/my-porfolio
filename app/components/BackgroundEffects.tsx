@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 const GLYPHS = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜ0123456789{}<>=/";
 const CELL = 16;
@@ -13,12 +14,22 @@ type Column = { x: number; y: number; len: number; every: number; b: number; n: 
  * - cursor spotlight: a dot grid that shows only around the mouse, trailing it, swelling with
  *   speed, and rippling on click (drawn by body::before/::after in globals.css)
  * - matrix rain: sparse green glyph columns in the side gutters outside the frame
+ * Both stay off on the home page, which is kept calm for business owners.
  */
 const BackgroundEffects = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const calm = usePathname() === "/";
 
   useEffect(() => {
     const root = document.documentElement;
+    // the home page hides the dot grid outright (see :root[data-calm] in globals.css),
+    // so nothing left over from another page can linger on it
+    if (calm) {
+      root.dataset.calm = "";
+      return () => {
+        delete root.dataset.calm;
+      };
+    }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const cleanups: (() => void)[] = [];
 
@@ -179,10 +190,14 @@ const BackgroundEffects = () => {
       });
     }
 
-    return () => cleanups.forEach((f) => f());
-  }, []);
+    return () => {
+      cleanups.forEach((f) => f());
+      root.classList.remove("spot-on");
+      root.style.setProperty("--ro", "0"); // don't leave a half-finished click ripple on screen
+    };
+  }, [calm]);
 
-  return <canvas ref={canvasRef} className="rain" aria-hidden="true" />;
+  return calm ? null : <canvas ref={canvasRef} className="rain" aria-hidden="true" />;
 };
 
 export default BackgroundEffects;

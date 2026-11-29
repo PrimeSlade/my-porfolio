@@ -1,21 +1,21 @@
 import Link from "next/link";
 import Hero from "./components/home/Hero";
 import WhatIDo from "./components/home/WhatIDo";
-import Experience from "./components/home/Experience";
-import SkillWall from "./components/home/SkillWall";
-import GitHubActivity from "./components/home/GitHubActivity";
+import HowIWork from "./components/home/HowIWork";
 import ProjectCard from "./components/projects/ProjectCard";
-import ColorKey from "./components/projects/ColorKey";
+import DemoReel from "./components/projects/DemoReel";
 import PostList from "./components/blog/PostList";
 import ContactPanel from "./components/ContactPanel";
 import JsonLd from "./components/JsonLd";
-import { projects } from "./components/projects/projects";
+import { projects, reelItems } from "./components/projects/projects";
 import { getPosts } from "@/lib/blog";
 import { pageMetadata, site } from "@/lib/site";
 
 export const metadata = pageMetadata({ description: site.description, path: "/" });
 
-const featured = projects.filter((p) => p.featured);
+// the three projects built for real needs, in this order
+const FEATURED_ORDER = ["medical-clinic-pos", "unishare", "uniloom"];
+const featured = FEATURED_ORDER.map((slug) => projects.find((p) => p.slug === slug)).filter((p) => p !== undefined);
 
 const HomePage = async () => {
   // drafts never count here, so the section stays hidden until a real post is published
@@ -63,24 +63,31 @@ const HomePage = async () => {
       <section>
         <div className="section-head">
           <div>
+            <h2>See them in action</h2>
+            <p>Real walkthroughs, recorded on the apps themselves. Pick a project.</p>
+          </div>
+        </div>
+        <DemoReel items={reelItems} />
+      </section>
+
+      <section>
+        <div className="section-head">
+          <div>
             <h2>Selected projects</h2>
-            <p>What each one does first, the tech second.</p>
+            <p>Three projects built to solve real problems.</p>
           </div>
           <Link className="btn btn-outline btn-sm" href="/projects">
             View all {projects.length}
           </Link>
         </div>
-        <ColorKey />
         <div className="grid-2 boxed">
           {featured.map((project) => (
-            <ProjectCard key={project.slug} {...project} />
+            <ProjectCard key={project.slug} {...project} simple />
           ))}
         </div>
       </section>
 
-      <Experience />
-      <SkillWall />
-      <GitHubActivity />
+      <HowIWork />
 
       {posts.length > 0 && (
         <section>
